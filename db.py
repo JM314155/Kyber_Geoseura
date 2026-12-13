@@ -1,0 +1,24 @@
+import sqlite3
+
+def get_connection():
+    con = sqlite3.connect("database.db")
+    con.execute("PRAGMA foreign_keys = ON")
+    con.row_factory = sqlite3.Row
+    return con
+
+def execute(sql, params=[]):
+    con = get_connection()
+    try:
+        cursor = con.execute(sql, params)
+        con.commit()
+        return cursor.lastrowid
+    finally:
+        con.close()
+
+def query(sql, params=[]):
+    con = get_connection()
+    try:
+        result = con.execute(sql, params).fetchall()
+        return result
+    finally:
+        con.close()
