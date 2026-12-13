@@ -140,9 +140,9 @@ def edit_item(item_id):
     item = items.get_item(item_id)
     if not item:
         abort(404)
-    # FLAW 1 (A01 Broken Access Control): omistajan tarkistus puuttuu.
+    # FLAW 1  Broken Access Control eli omistajan tarkistus puuttuu.
     # Kuka tahansa kirjautunut kayttaja voi avata toisen kayttajan katkon muokkaussivun.
-    # KORJAUS (poista kommentti, niin vain omistaja paasee muokkaamaan):
+    # KORJAUS, kun poistaa kommentin, niin vain omistaja paasee  vain muokkaamaan:
     # if item["user_id"] != session["user_id"]:
     #     abort(403)
 
@@ -210,7 +210,7 @@ def update_item():
     item = items.get_item(item_id)
     if not item:
         abort(404)
-    # FLAW 1  Broken Access Control eli omistajuutta ei tarkisteta paivityksessa.
+    # FLAW 1  lisäys eli omistajuutta ei tarkisteta paivityksessa.
     # Kuka tahansa kirjautunut kayttaja voi tallentaa/muokata muutoksia toisen katkoon.
     # KORJAUS eli palauta omistajan tarkistus:
     # if item["user_id"] != session["user_id"]:
