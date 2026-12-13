@@ -42,8 +42,6 @@ Avaa selaimessa: http://127.0.0.1:5000
 
 **before** = haavoittuvuus päällä, **after** = korjaus päällä.
 
- 4 ja 5 on vain yksi kuva, koska siitä saa tarpeellisen tiedon 
-
 ## Flaw 1  Broken Access Control (`app.py`)
 
 before (haavoittuva, ylice pääsee alicen kätkön muokkaussivulle):
@@ -81,8 +79,16 @@ after (korjattu, injektio ei palauta tietoja):
 
 ![Flaw 4 before](screenshots/flaw-4-before-2.png)
 
+after (korjattu, heikko salasana hylätään):
+
+![Flaw 4 after](screenshots/flaw-4-after-1.png)
+
 ## Flaw 5 Security Logging and Monitoring Failures (`app.py`)
 
 (haavoittuva, epäonnistuneita kirjautumisia ei näy lokissa):
 
 ![Flaw 5 before](screenshots/flaw-5-before-1.png)
+
+after (korjattu, epäonnistunut kirjautuminen näkyy lokissa):
+
+![Flaw 5 after](screenshots/flaw-5-after-1.png)
