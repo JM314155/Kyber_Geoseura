@@ -42,7 +42,7 @@ Avaa selaimessa: http://127.0.0.1:5000
 
 **before** = haavoittuvuus päällä, **after** = korjaus päällä.
 
-######## 4 ja 5 on vain yksi kuva, koska siitä saa tarpeellisen tiedon 
+ 4 ja 5 on vain yksi kuva, koska siitä saa tarpeellisen tiedon 
 
 ## Flaw 1  Broken Access Control (`app.py`)
 
