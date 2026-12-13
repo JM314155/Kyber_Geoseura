@@ -41,7 +41,9 @@ Avaa selaimessa: http://127.0.0.1:5000
 # Tietoturvahaavoittuvuudet ja kuvakaappaukset
 
 **before** = haavoittuvuus päällä, **after** = korjaus päällä.
+
 ######## 4 ja 5 on vain yksi kuva, koska siitä saa tarpeellisen tiedon 
+
 ## Flaw 1  Broken Access Control (`app.py`)
 
 before (haavoittuva, ylice pääsee alicen kätkön muokkaussivulle):
