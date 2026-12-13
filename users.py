@@ -11,9 +11,14 @@ def get_items(user_id):
     return db.query(sql, [user_id])
 
 def create_user(username, password):
-    password_hash = generate_password_hash(password)
+    # FLAW 2 Cryptographic Failures eli salasana tallennetaan selkokielisena,
+    # eika tiivisteena. Jos tietokanta vuotaa, kaikki salasanat ovat heti luettavissa.
+    # KORJAUS elihashaa salasana ennen tallennusta:
+    # password_hash = generate_password_hash(password)
+    # sql = "INSERT INTO users (username, password_hash) VALUES (?, ?)"
+    # db.execute(sql, [username, password_hash])
     sql = "INSERT INTO users (username, password_hash) VALUES (?, ?)"
-    db.execute(sql, [username, password_hash])
+    db.execute(sql, [username, password])
 
 def check_login(username, password):
     sql = "SELECT id, password_hash FROM users WHERE username = ?"
@@ -23,7 +28,13 @@ def check_login(username, password):
 
     user_id = result[0]["id"]
     password_hash = result[0]["password_hash"]
-    if check_password_hash(password_hash, password):
+    # FLAW 2 lisäys verrataan selkokielista salasanaa suoraan.
+    # KORJAUS (kayta turvallista tiivistevertailua):
+    # if check_password_hash(password_hash, password):
+    #     return user_id
+    # else:
+    #     return None
+    if password_hash == password:
         return user_id
     else:
         return None

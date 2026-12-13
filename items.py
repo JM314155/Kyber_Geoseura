@@ -101,11 +101,23 @@ def remove_item(item_id):
     db.execute(sql, [item_id])
 
 def find_items(search_query):
-    sql = """SELECT DISTINCT items.id, items.title
-             FROM items
-             LEFT JOIN item_classes ON items.id = item_classes.item_id
-             WHERE items.title LIKE ? OR items.description LIKE ? 
-                OR item_classes.value LIKE ? OR item_classes.title LIKE ?
-             ORDER BY items.id DESC"""
+    # FLAW 3 Injection: hakusana liitetaan suoraan SQL-kyselyyn ilman parametreja.
+    # Hyokkaaja voi syottaa hakukenttaan omaa SQL, esim..
+    # ' UNION SELECT username, password_hash FROM users --
+    # KORJAUS, kayta parametrisoitua kyselya ? -paikkamerkeilla:
+    # sql = """SELECT DISTINCT items.id, items.title
+    #          FROM items
+    #          LEFT JOIN item_classes ON items.id = item_classes.item_id
+    #          WHERE items.title LIKE ? OR items.description LIKE ?
+    #             OR item_classes.value LIKE ? OR item_classes.title LIKE ?
+    #          ORDER BY items.id DESC"""
+    # like = "%" + search_query + "%"
+    # return db.query(sql, [like, like, like, like])
     like = "%" + search_query + "%"
-    return db.query(sql, [like, like, like, like])
+    sql = ("SELECT DISTINCT items.id, items.title "
+           "FROM items "
+           "LEFT JOIN item_classes ON items.id = item_classes.item_id "
+           "WHERE items.title LIKE '" + like + "' OR items.description LIKE '" + like + "' "
+           "OR item_classes.value LIKE '" + like + "' OR item_classes.title LIKE '" + like + "' "
+           "ORDER BY items.id DESC")
+    return db.query(sql)

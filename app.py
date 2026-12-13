@@ -140,8 +140,11 @@ def edit_item(item_id):
     item = items.get_item(item_id)
     if not item:
         abort(404)
-    if item["user_id"] != session["user_id"]:
-        abort(403)
+    # FLAW 1 (A01 Broken Access Control): omistajan tarkistus puuttuu.
+    # Kuka tahansa kirjautunut kayttaja voi avata toisen kayttajan katkon muokkaussivun.
+    # KORJAUS (poista kommentti, niin vain omistaja paasee muokkaamaan):
+    # if item["user_id"] != session["user_id"]:
+    #     abort(403)
 
     all_classes = items.get_all_classes()
     location = items.get_location(item_id)
@@ -205,8 +208,13 @@ def update_item():
 
     item_id = request.form["item_id"]
     item = items.get_item(item_id)
-    if not item or item["user_id"] != session["user_id"]:
-        abort(403)
+    if not item:
+        abort(404)
+    # FLAW 1  Broken Access Control eli omistajuutta ei tarkisteta paivityksessa.
+    # Kuka tahansa kirjautunut kayttaja voi tallentaa/muokata muutoksia toisen katkoon.
+    # KORJAUS eli palauta omistajan tarkistus:
+    # if item["user_id"] != session["user_id"]:
+    #     abort(403)
 
     title = request.form["title"]
     description = request.form["description"]
@@ -256,7 +264,15 @@ def create():
     if not username or not password1:
         flash("VIRHE: Täytä kaikki kentät")
         return redirect("/register")
-    
+
+    # FLAW 4 eli Identification and Authentication Failures. salasanalle ei ole
+    # mitaan vaatimuksia, joten erittain heikot salasanat kelpaavat.
+    # Tama helpottaa arvaus- ja sanakirjahyokkayksia esim brute force
+    # KORJAUS eli vaadi salasanalle vahintaan 8 merkkia, hylkaa liian heikot:
+    # if len(password1) < 8:
+    #     flash("VIRHE: Salasana on liian heikko, sen pitaa olla vahintaan 8 merkkia")
+    #     return redirect("/register")
+
     if password1 != password2:
         flash("VIRHE: Salasanat eivät täsmää")
         return redirect("/register")
@@ -283,8 +299,17 @@ def login():
             session["user_id"] = user_id
             session["username"] = username
             session["csrf_token"] = secrets.token_hex(16)
+            # FLAW 5 eli Security Logging and Monitoring Failures: onnistuneita
+            # kirjautumisia ei kirjata lokiin olleenkaan 
+            # KORJAUS saadaan kun kirjataan onnistunut kirjautuminen:
+            # app.logger.info("Onnistunut kirjautuminen: kayttaja=%s", username)
             return redirect("/")
         else:
+            # FLAW 5 lisäys, epaonnistuneita kirjautumisyrityksia 
+            # ei kirjata lokiin, joten esimerkiksi arvaushyokkays
+            # eli useita vaaria salasanoja perakkain jaa täysin huomaamatta.
+            # KORJAUS eli kirjaa epaonnistunut yritys lokiin:
+            # app.logger.warning("Epaonnistunut kirjautuminen: kayttaja=%s", username)
             flash("VIRHE: Väärä tunnus tai salasana")
             return redirect("/login")
 
