@@ -1,5 +1,5 @@
 # Geokätkö Sovellus
-#### Sovelluksessa käyttäjät pystyvät etsimään geokätköjen koordinaatteja ja lisäämään niitä. Ilmoituksessa lukee missä ja milloin se on merkitty ja lyhyt kuvaus
+## Sovelluksessa käyttäjät pystyvät etsimään geokätköjen koordinaatteja ja lisäämään niitä. Ilmoituksessa lukee missä ja milloin se on merkitty ja lyhyt kuvaus
 #### Käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään sovellukseen.
 #### Käyttäjä pystyy lisäämään kätköjä ja poistamaan/muokkaamaan niitä.
 #### Käyttäjä näkee sovellukseen lisätyt ilmoitukset kätköistä esim, että joku on käynyt kätköllään.
